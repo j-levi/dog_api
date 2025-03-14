@@ -1,35 +1,39 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import './App.css';
+import BanList from "./components/BanList";
+import History from "./components/History";
+import ItemDisplay from "./components/ItemDisplay";
+
+const ACCESS_KEY = import.meta.env.VITE_DOG_API_KEY;
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [banList, setBanList] = useState([]);
+  const [history, setHistory] = useState([]);
+
+  const addToBanList = (item) => {
+    setBanList([...banList, item]);
+  };
+
+  const addToHistory = (item) => {
+    setHistory([...history, item]);
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="app-container">
+      <h1>James Levi Z23677798</h1>
+      <div className="content">
+        <div className="history-section">
+          <History history={history} />
+        </div>
+        <div className="item-display-section">
+          <ItemDisplay accessKey={ACCESS_KEY} banList={banList} addToBanList={addToBanList} addToHistory={addToHistory} />
+        </div>
+        <div className="ban-list-section">
+          <BanList banList={banList} />
+        </div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </div>
+  );
 }
 
-export default App
+export default App;
